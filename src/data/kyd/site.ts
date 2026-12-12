@@ -108,9 +108,9 @@ export const site = {
   },
 
   socials: [
-    { id: 'facebook', label: 'Facebook', handle: '@kentuckydom', url: 'https://www.facebook.com/kentuckydom/', count: '553K', countLabel: 'followers', primary: true },
+    { id: 'facebook', label: 'Facebook', handle: '@kentuckydom', url: 'https://www.facebook.com/kentuckydom/', count: '650K', countLabel: 'followers', primary: true },
     { id: 'tiktok', label: 'TikTok', handle: '@kentuckydom', url: 'https://www.tiktok.com/@kentuckydom', count: '49K', countLabel: 'followers' },
-    { id: 'instagram', label: 'Instagram', handle: '@kentuckydommusic', url: 'https://www.instagram.com/kentuckydommusic/', count: '52K', countLabel: 'followers' },
+    { id: 'instagram', label: 'Instagram', handle: '@kentuckydom_ent', url: 'https://www.instagram.com/kentuckydom_ent/', count: '150K', countLabel: 'followers' },
     { id: 'youtube', label: 'YouTube', handle: '@kentuckydom', url: 'https://www.youtube.com/@kentuckydom', count: '307K', countLabel: 'views' },
     { id: 'x', label: 'X', handle: '@kentucky_dom', url: 'https://x.com/kentucky_dom' },
   ] as Social[],
