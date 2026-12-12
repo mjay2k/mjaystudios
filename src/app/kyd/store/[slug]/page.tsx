@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '../../K';
 import { notFound } from 'next/navigation';
-import SiteHeader from '../../SiteHeader';
+import Header from '../../Header';
+import { site } from '@/data/kyd/site';
 import SiteFooter from '../../SiteFooter';
 import AddToCart from '../../cart/AddToCart';
 import { products, getProduct, formatPrice } from '@/data/kyd/products';
@@ -14,22 +15,22 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug);
-  return { title: p ? `${p.name} | Kentucky Dom Store` : 'Not found' };
+  return { title: p ? `${p.name}, Store` : 'Not found' };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getProduct(slug);
-  if (!p) notFound();
+  if (!p || !site.features.store) notFound();
   const related = products.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
   const more = products.filter((x) => x.category !== p.category).slice(0, 4 - related.length);
 
   return (
     <>
-      <SiteHeader />
-      <main className="mx-auto max-w-7xl px-4 pb-20 md:px-6">
+      <Header />
+      <main className="kd-below-header mx-auto max-w-7xl px-4 pb-20 md:px-6">
         <nav className="kyd-eyebrow py-5 text-white/40">
-          <Link href="/kyd/store" className="hover:text-white">Store</Link> <span className="mx-2">/</span> {p.category}
+          <Link href="/store" className="hover:text-white">Store</Link> <span className="mx-2">/</span> {p.category}
         </nav>
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div className="grid grid-cols-2 gap-2">
@@ -64,7 +65,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h2 className="kyd-condensed text-2xl font-extrabold uppercase tracking-[0.14em] text-white/70">You might also like</h2>
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
             {[...related, ...more].map((x) => (
-              <Link key={x.slug} href={`/kyd/store/${x.slug}`} className="group block">
+              <Link key={x.slug} href={`/store/${x.slug}`} className="group block">
                 <div className="relative aspect-square overflow-hidden bg-white/5">
                   <Image src={x.images[0]} alt={x.name} fill sizes="25vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                 </div>

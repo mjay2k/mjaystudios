@@ -1,10 +1,13 @@
-// Screenshot the /kyd routes at phone + desktop widths.
-// usage: node scripts/shoot-kyd.mjs [route-filter] [outdir]
+// Screenshot the Kentucky Dom site at phone + desktop widths.
+// usage: node scripts/shoot-kyd.mjs [route-filter] [outdir] [base]
+//   base defaults to the path-prefixed preview, http://localhost:3000/kyd.
+//   Pass http://kyd.localhost:3000 to shoot it the way kentuckydom.com serves it.
 import puppeteer from 'puppeteer';
 import { mkdirSync } from 'fs';
 
 const filter = process.argv[2] ?? '';
 const OUT = process.argv[3] ?? '/tmp/kyd-shots';
+const BASE = (process.argv[4] ?? 'http://localhost:3000/kyd').replace(/\/$/, '');
 mkdirSync(OUT, { recursive: true });
 
 const browser = await puppeteer.launch({
@@ -14,33 +17,33 @@ const browser = await puppeteer.launch({
 });
 
 const routes = [
-  ['hub', '/kyd'],
-  ['unapologetic', '/kyd/unapologetic'],
-  ['front-porch', '/kyd/front-porch'],
-  ['nashville', '/kyd/nashville'],
-  ['music', '/kyd/music'],
-  ['store', '/kyd/store'],
-  ['product', '/kyd/store/camo-dom-shirt'],
-  ['about', '/kyd/about'],
-  ['book', '/kyd/book'],
+  ['home', '/'],
+  ['music', '/music'],
+  ['about', '/about'],
+  ['book', '/book'],
+  ['missing', '/nothing-here'],
 ].filter(([n]) => n.includes(filter));
 
 async function shoot(name, path, w, h, tag) {
   const page = await browser.newPage();
   await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
-  await page.goto(`http://localhost:3000${path}`, { waitUntil: 'networkidle2', timeout: 90000 });
+  page.on('pageerror', (e) => console.log(`  [${name}-${tag}] page error: ${e.message}`));
+  page.on('console', (m) => m.type() === 'error' && console.log(`  [${name}-${tag}] console: ${m.text().slice(0, 200)}`));
+  await page.goto(`${BASE}${path === '/' ? '' : path}` || BASE, { waitUntil: 'networkidle2', timeout: 90000 });
+  // Above-the-fold frame first, then walk the page so lazy images load.
+  await new Promise((r) => setTimeout(r, 1500));
+  await page.screenshot({ path: `${OUT}/${name}-${tag}-fold.png` });
   await page.evaluate(async () => {
     await new Promise((r) => {
       let y = 0;
       const t = setInterval(() => {
         window.scrollTo(0, y);
-        y += 900;
+        y += 600;
         if (y > document.body.scrollHeight) { clearInterval(t); r(); }
-      }, 50);
+      }, 60);
     });
-    window.scrollTo(0, 0);
   });
-  await new Promise((r) => setTimeout(r, 800));
+  await new Promise((r) => setTimeout(r, 900));
   await page.screenshot({ path: `${OUT}/${name}-${tag}.png`, fullPage: true });
   await page.close();
   console.log(`${name}-${tag}.png`);

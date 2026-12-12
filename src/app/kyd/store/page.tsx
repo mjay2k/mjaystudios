@@ -1,20 +1,23 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
-import SiteHeader from '../SiteHeader';
+import { notFound } from 'next/navigation';
+import Link from '../K';
+import Header from '../Header';
+import { site } from '@/data/kyd/site';
 import SiteFooter from '../SiteFooter';
 import { products, categories, formatPrice } from '@/data/kyd/products';
 
 export const metadata: Metadata = {
-  title: 'Store | Kentucky Dom',
+  title: 'Store',
   description: 'Official Kentucky Dom merch: tees, hats, and the American Privilege and Faith cards.',
 };
 
 export default function StorePage() {
+  if (!site.features.store) notFound();
   return (
     <>
-      <SiteHeader />
-      <main className="mx-auto max-w-7xl px-4 pb-20 md:px-6">
+      <Header />
+      <main className="kd-below-header mx-auto max-w-7xl px-4 pb-20 md:px-6">
         <section className="py-12 md:py-20">
           <p className="kyd-eyebrow text-white/40">Official merch</p>
           <h1 className="kyd-display mt-1 text-6xl uppercase leading-[0.9] md:text-8xl">Store</h1>
@@ -37,7 +40,7 @@ export default function StorePage() {
               <h2 className="kyd-condensed text-2xl font-extrabold uppercase tracking-[0.14em] text-white/70">{c}</h2>
               <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
                 {list.map((p) => (
-                  <Link key={p.slug} href={`/kyd/store/${p.slug}`} className="group block">
+                  <Link key={p.slug} href={`/store/${p.slug}`} className="group block">
                     <div className="relative aspect-square overflow-hidden bg-white/5">
                       <Image
                         src={p.images[0]}

@@ -1,66 +1,85 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import SiteHeader from '../SiteHeader';
+import Header from '../Header';
 import SiteFooter from '../SiteFooter';
 import Gigwell from './Gigwell';
+import K from '../K';
 import { site } from '@/data/kyd/site';
-import { photos } from '@/data/kyd/gallery';
 import { Icon } from '../icons';
 
 export const metadata: Metadata = {
   title: 'Book Kentucky Dom',
-  description: 'Book Kentucky Dom for shows, festivals, rodeos, corporate and church events, and appearances.',
+  description: 'Book Kentucky Dom for festivals, fairs, rodeos, church and patriotic events, corporate and private shows, and appearances.',
+  alternates: { canonical: '/book' },
 };
 
 export default function BookPage() {
-  const hero = photos.find((p) => p.src.includes('bluegrass-uk-11')) ?? photos[1];
   return (
     <>
-      <SiteHeader />
+      <Header overlay />
       <main>
-        <section className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1fr_1fr] md:items-center md:px-6 md:py-20">
-          <div>
-            <p className="kyd-eyebrow" style={{ color: 'var(--kyd-gold-bright)' }}>Shows, festivals, rodeos, events</p>
-            <h1 className="kyd-display mt-2 text-6xl uppercase leading-[0.9] md:text-8xl">Book Dom</h1>
-            <p className="mt-6 max-w-lg text-lg text-white/70">
-              Full band or acoustic. Fairs, rodeos, patriotic and faith events, corporate, colleges, and private parties.
-              Speaking and appearances too.
+        <section className="kd-book">
+          <Image
+            src="/kyd/press/born-and-raised-2-204.jpg"
+            alt="Kentucky Dom with his arms out, a crowd behind him outside a barn"
+            fill
+            priority
+            sizes="100vw"
+          />
+          <div className="kd-wrap kd-book-in md:!pb-24 md:!pt-44">
+            <p className="kd-meta kd-rise">Shows, festivals, rodeos, events</p>
+            <h1 className="kd-h1 kd-rise kd-rise-2 mt-3">Book Dom</h1>
+            <p className="kd-lede kd-rise kd-rise-3 mt-5 !max-w-md">
+              Full band or acoustic. Fairs, rodeos, patriotic and faith events, corporate, colleges, and private parties. Speaking and
+              appearances too.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`mailto:${site.contact.booking}?subject=Booking%20inquiry`} className="kyd-btn kyd-btn-red">
+            <div className="kd-rise kd-rise-4 mt-8 flex flex-wrap gap-3">
+              <a href="#form" className="kyd-btn kyd-btn-gold">
+                Send a booking request
+              </a>
+              <a href={`mailto:${site.contact.booking}?subject=Booking%20inquiry`} className="kyd-btn kyd-btn-ghost !normal-case !tracking-wide">
                 <Icon.mail className="h-5 w-5" /> {site.contact.booking}
               </a>
-              <a href="#form" className="kyd-btn kyd-btn-ghost">Request form</a>
             </div>
-            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-6 text-sm">
-              <div>
-                <dt className="kyd-eyebrow text-white/40">Based in</dt>
-                <dd className="mt-1 text-white/80">{site.base}</dd>
-              </div>
-              <div>
-                <dt className="kyd-eyebrow text-white/40">Label</dt>
-                <dd className="mt-1 text-white/80">{site.contact.label}</dd>
-              </div>
-              <div>
-                <dt className="kyd-eyebrow text-white/40">Management</dt>
-                <dd className="mt-1 text-white/80">{site.contact.company}</dd>
-              </div>
-              <div>
-                <dt className="kyd-eyebrow text-white/40">Press kit</dt>
-                <dd className="mt-1 text-white/80">Photos and bio on the <a href="/kyd/about" className="underline">About</a> page</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="relative aspect-[2/3] overflow-hidden md:aspect-[3/4]">
-            <Image src={hero.src} alt={hero.alt} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
         </section>
 
-        <section id="form" className="scroll-mt-24 border-t border-white/10" style={{ background: 'var(--kyd-paper)', color: 'var(--kyd-black)' }}>
+        <section className="kd-wrap pb-14 md:pb-20">
+          <dl className="kd-facts md:!grid-cols-2 md:gap-x-14">
+            <div>
+              <dt>Based in</dt>
+              <dd>{site.base}</dd>
+            </div>
+            <div>
+              <dt>Label</dt>
+              <dd>{site.contact.label}</dd>
+            </div>
+            <div>
+              <dt>Management</dt>
+              <dd>{site.contact.company}</dd>
+            </div>
+            <div>
+              <dt>Press kit</dt>
+              <dd>
+                Bio and photos are on the{' '}
+                <K href="/about" className="underline decoration-[color:var(--kyd-gold)] underline-offset-4 hover:text-[color:var(--kyd-gold-bright)]">
+                  About page
+                </K>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="form" className="scroll-mt-16" style={{ background: 'var(--kyd-paper)', color: 'var(--kyd-black)' }}>
           <div className="mx-auto max-w-3xl px-4 py-14 md:px-6 md:py-20">
-            <p className="kyd-eyebrow text-black/40">Booking request</p>
-            <h2 className="kyd-display mt-1 text-4xl uppercase leading-none md:text-6xl">Tell us about the show</h2>
-            <p className="mt-3 text-black/60">Powered by Gigwell. If the form doesn&apos;t load, email {site.contact.booking}.</p>
+            <h2 className="kd-h2">Tell us about the show</h2>
+            <p className="mt-4 text-black/65">
+              The form is run by Gigwell, Dom&apos;s booking system. If it does not load, email{' '}
+              <a href={`mailto:${site.contact.booking}?subject=Booking%20inquiry`} className="font-semibold underline underline-offset-4">
+                {site.contact.booking}
+              </a>
+              .
+            </p>
             <div className="mt-8">
               <Gigwell agencyId={site.ids.gigwellAgency} />
             </div>

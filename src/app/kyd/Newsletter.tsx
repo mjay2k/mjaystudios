@@ -1,35 +1,42 @@
-'use client';
+import { site } from '@/data/kyd/site';
+import { Icon } from './icons';
 
-import { useState } from 'react';
+/* Email signup, posted straight to the Mailchimp list named in
+   site.newsletter.action. Until that is filled in there is no form at all:
+   the footer points to the two places a new release is announced first. */
 
-/* Placeholder signup. Wire to Mailchimp (the existing list) or the chosen
-   store's customer list later; for now it just confirms locally. */
+export default function Newsletter() {
+  const { action } = site.newsletter;
 
-export default function Newsletter({ light = false }: { light?: boolean }) {
-  const [done, setDone] = useState(false);
-  const [email, setEmail] = useState('');
-  if (done) {
-    return <p className="mt-3 text-sm opacity-80">You&apos;re on the list. Talk soon.</p>;
+  if (!action) {
+    const facebook = site.socials.find((s) => s.id === 'facebook')!;
+    return (
+      <div className="mt-4 flex flex-wrap gap-2">
+        <a href={site.streaming[0].url} target="_blank" rel="noreferrer" className="kyd-btn kyd-btn-gold kyd-btn-sm">
+          <Icon.spotify className="h-4 w-4" /> Follow on Spotify
+        </a>
+        <a href={facebook.url} target="_blank" rel="noreferrer" className="kyd-btn kyd-btn-ghost kyd-btn-sm">
+          <Icon.facebook className="h-4 w-4" /> Follow on Facebook
+        </a>
+      </div>
+    );
   }
+
   return (
-    <form
-      className="mt-3 flex max-w-sm"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (email.includes('@')) setDone(true);
-      }}
-    >
+    <form action={action} method="post" target="_blank" className="mt-4 flex max-w-sm">
+      <label htmlFor="kyd-email" className="sr-only">
+        Email address
+      </label>
       <input
+        id="kyd-email"
         type="email"
+        name="EMAIL"
         required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        autoComplete="email"
         placeholder="Email address"
-        className={`min-w-0 flex-1 border px-3 py-2.5 text-sm outline-none ${
-          light ? 'border-black/20 bg-white text-black placeholder:text-black/40' : 'border-white/20 bg-white/5 text-white placeholder:text-white/40'
-        }`}
+        className="min-w-0 flex-1 border border-white/20 bg-white/5 px-3 py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-[color:var(--kyd-gold-bright)]"
       />
-      <button type="submit" className="kyd-btn kyd-btn-red !px-4 !py-2.5 !text-[13px]">
+      <button type="submit" className="kyd-btn kyd-btn-gold !px-4 !py-2.5 !text-[13px]">
         Sign up
       </button>
     </form>

@@ -89,6 +89,17 @@ export const Icon = {
       <path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z" />
     </svg>
   ),
+  chevron: ({ className }: P) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <path d="M9 5l7 7-7 7" />
+    </svg>
+  ),
+  /* Up-and-out arrow: the link leaves the site. */
+  out: ({ className }: P) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <path d="M7 17L17 7M8 7h9v9" />
+    </svg>
+  ),
   star: ({ className }: P) => (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
       <path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21l1.6-7L2 9.3l7.1-.7z" />

@@ -19,6 +19,22 @@ export const site = {
   hometown: 'Henderson, Kentucky',
   base: 'Nashville, Tennessee',
   domain: 'kentuckydom.com',
+  url: 'https://kentuckydom.com',
+
+  // Launch switches. Flip `store` to true to bring back the Store nav item,
+  // the cart button and the /store routes.
+  features: {
+    store: false,
+  },
+
+  // Email signup. Paste the Mailchimp embedded-form action URL here (Audience
+  // > Signup forms > Embedded form; it looks like
+  // https://xxxx.usX.list-manage.com/subscribe/post?u=...&id=...). While it is
+  // empty the footer shows follow links instead of a form, so no address is
+  // ever typed into a form that goes nowhere.
+  newsletter: {
+    action: '',
+  },
 
   // The line he uses to describe himself on Facebook.
   tagline: 'A modern voice for traditional American values.',
@@ -126,12 +142,38 @@ export const site = {
     icon: '/kyd/brand/icon.png', // 300x300, KY DOM mark
   },
 
+  // Quick facts for the bio ledger. Every row restates something in bio.long
+  // or the discography; nothing here is new information.
+  facts: [
+    { label: 'Hometown', value: 'Henderson, Kentucky' },
+    { label: 'Based in', value: 'Nashville, Tennessee' },
+    { label: 'Label', value: 'Baste Records' },
+    { label: 'First single', value: "Big Ol' Truck, 2020" },
+    { label: 'Modeled for', value: 'Wrangler, Montana Silversmiths' },
+    { label: 'Founded', value: 'Tennis Bandits youth program, 2012' },
+  ],
+
+  // Career timeline for the About page. Dates come from releases.ts and bio.long.
+  timeline: [
+    { year: '2012', title: 'Tennis Bandits', text: 'Founds the Tennis Bandits youth program back home in Henderson.' },
+    { year: '2020', title: "Big Ol' Truck", text: 'After eight years managing, writing and rapping as Anno Domini, he puts on the hat and releases his first single as Kentucky Dom. "Born & Raised" follows that fall.' },
+    { year: '2021', title: 'We All American', text: 'Three singles in a year: "Tonka Tonka", "We All American" (video shot at a tank range in Uvalde, Texas) and "Guns & Hoses" for the first responders of the Evansville charity fight.' },
+    { year: '2022', title: 'One For The Country', text: 'The six-track EP arrives, with a video shot at the Southern Indiana River City Rodeo.' },
+    { year: '2023', title: 'Kick Back', text: 'Comes home to Henderson to film "Kick Back" with Coffey Anderson, then releases "Cowboy Hat" and "Cool Being Country".' },
+    { year: '2026', title: 'Face Like Mine', text: 'Signs with Baste Records and releases "Face Like Mine", co-written with Chris Wallin and Ira Dean.' },
+  ],
+
+  // Hrefs are written the way they read on kentuckydom.com. The <K> link
+  // component adds the /kyd prefix when the site is previewed under it.
   nav: [
-    { label: 'Music', href: '/kyd/music' },
-    { label: 'Videos', href: '/kyd/music#videos' },
-    { label: 'Store', href: '/kyd/store' },
-    { label: 'About', href: '/kyd/about' },
-    { label: 'Book', href: '/kyd/book' },
+    { label: 'Music', href: '/music' },
+    { label: 'Videos', href: '/music#videos' },
+    { label: 'Store', href: '/store', feature: 'store' as const },
+    { label: 'About', href: '/about' },
+    { label: 'Book', href: '/book' },
   ],
 };
+
+/** Nav items for features that are switched on. */
+export const nav = site.nav.filter((n) => !('feature' in n) || site.features[n.feature!]);
 

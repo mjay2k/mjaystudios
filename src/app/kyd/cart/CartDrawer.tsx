@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '../K';
 import { useEffect, useState } from 'react';
 import { useCart } from './CartProvider';
 import { checkout } from './checkout';
@@ -60,7 +60,7 @@ export default function CartDrawer() {
             <div className="flex h-full flex-col items-center justify-center text-center">
               <Icon.cart className="h-10 w-10 text-white/25" />
               <p className="mt-4 text-white/60">Nothing in here yet.</p>
-              <Link href="/kyd/store" onClick={() => cart.setOpen(false)} className="kyd-btn kyd-btn-red mt-6">
+              <Link href="/store" onClick={() => cart.setOpen(false)} className="kyd-btn kyd-btn-red mt-6">
                 Shop merch
               </Link>
             </div>
