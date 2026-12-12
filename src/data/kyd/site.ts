@@ -81,7 +81,7 @@ export const site = {
     long: [
       'Born and raised in Henderson, Kentucky, Dominique "Dom" Cosby spent eight years in music before he found his own sound. He managed artists, wrote for other people, and cut Christian hip-hop under the name Anno Domini. In 2020 he put on the hat, picked up the twang, and released "Big Ol\' Truck" as Kentucky Dom.',
       'Since then he has put out more than a dozen singles and the EP One For The Country, filmed videos at rodeos, tank ranges and small-town taverns, modeled for Wrangler and Montana Silversmiths, and become one of the most-followed independent country voices on Facebook. In 2026 he signed with Baste Records and released "Face Like Mine", co-written with Chris Wallin and Ira Dean.',
-      'Off stage he runs ARK ND Entertainment, founded the Tennis Bandits youth program in 2012, and posts nearly every day about God, country and common sense. He calls himself a modern voice for traditional American values. Most days that just means telling the truth in a cowboy hat.',
+      'Off stage he runs ARK ND Entertainment. He founded the River City Rodeo in Evansville, Indiana, and, in 2012, the Tennis Bandits youth program, and he posts nearly every day about God, country and common sense. He calls himself a modern voice for traditional American values. Most days that just means telling the truth in a cowboy hat.',
     ],
   },
 
@@ -150,7 +150,7 @@ export const site = {
     { label: 'Label', value: 'Baste Records' },
     { label: 'First single', value: "Big Ol' Truck, 2020" },
     { label: 'Modeled for', value: 'Wrangler, Montana Silversmiths' },
-    { label: 'Founded', value: 'Tennis Bandits youth program, 2012' },
+    { label: 'Founded', value: 'River City Rodeo (Evansville, Indiana), Tennis Bandits youth program' },
   ],
 
   // Career timeline for the About page. Dates come from releases.ts and bio.long.
@@ -158,7 +158,7 @@ export const site = {
     { year: '2012', title: 'Tennis Bandits', text: 'Founds the Tennis Bandits youth program back home in Henderson.' },
     { year: '2020', title: "Big Ol' Truck", text: 'After eight years managing, writing and rapping as Anno Domini, he puts on the hat and releases his first single as Kentucky Dom. "Born & Raised" follows that fall.' },
     { year: '2021', title: 'We All American', text: 'Three singles in a year: "Tonka Tonka", "We All American" (video shot at a tank range in Uvalde, Texas) and "Guns & Hoses" for the first responders of the Evansville charity fight.' },
-    { year: '2022', title: 'One For The Country', text: 'The six-track EP arrives, with a video shot at the Southern Indiana River City Rodeo.' },
+    { year: '2022', title: 'One For The Country', text: 'The six-track EP arrives, with a video shot at the River City Rodeo in Evansville, Indiana, the rodeo he founded.' },
     { year: '2023', title: 'Kick Back', text: 'Comes home to Henderson to film "Kick Back" with Coffey Anderson, then releases "Cowboy Hat" and "Cool Being Country".' },
     { year: '2026', title: 'Face Like Mine', text: 'Signs with Baste Records and releases "Face Like Mine", co-written with Chris Wallin and Ira Dean.' },
   ],

@@ -269,7 +269,7 @@ export const releases: Release[] = [
       youtube: 'https://www.youtube.com/watch?v=vIjE4JouDss',
     },
     video: 'vIjE4JouDss',
-    note: 'Six tracks. Video shot at the Southern Indiana River City Rodeo.',
+    note: 'Six tracks. Video shot at the River City Rodeo in Evansville, Indiana.',
   },
   {
     slug: 'guns-and-hoses',
