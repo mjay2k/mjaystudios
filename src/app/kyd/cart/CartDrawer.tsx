@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/app/kyd/Img';
 import Link from '../K';
 import { useEffect, useState } from 'react';
 import { useCart } from './CartProvider';

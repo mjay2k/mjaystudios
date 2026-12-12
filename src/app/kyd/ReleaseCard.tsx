@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/app/kyd/Img';
 import type { Release } from '@/data/kyd/releases';
 import { StreamIcons } from './StreamLinks';
 

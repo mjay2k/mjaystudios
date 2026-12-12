@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/app/kyd/Img';
 import type { Photo } from '@/data/kyd/gallery';
 import { useTheater } from './Theater';
 

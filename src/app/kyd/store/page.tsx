@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Image from '@/app/kyd/Img';
 import { notFound } from 'next/navigation';
 import Link from '../K';
 import Header from '../Header';

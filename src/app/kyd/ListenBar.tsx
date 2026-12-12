@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/app/kyd/Img';
 import { useEffect, useState } from 'react';
 import type { Release } from '@/data/kyd/releases';
 import { WatchLink } from './Theater';

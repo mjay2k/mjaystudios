@@ -17,7 +17,9 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["kyd.localhost"],
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [390, 640, 750, 828, 1080, 1200, 1440, 1920, 2048],
+    deviceSizes: [390, 640, 750, 828, 1080, 1200, 1440, 1920, 2048, 2560, 3200],
+    // 75 is the default everywhere; the Kentucky Dom site asks for 90 (src/app/kyd/Img.tsx).
+    qualities: [75, 90],
   },
   async redirects() {
     return [

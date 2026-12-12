@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/app/kyd/Img';
 import Header from './Header';
 import K from './K';
 

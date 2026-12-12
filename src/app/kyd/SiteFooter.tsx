@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/app/kyd/Img';
 import { site, nav } from '@/data/kyd/site';
 import { Icon } from './icons';
 import K from './K';

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import Image, { getImageProps } from 'next/image';
+import { getImageProps } from 'next/image';
+import Image, { PHOTO_QUALITY } from '@/app/kyd/Img';
 import Header from './Header';
 import SiteFooter from './SiteFooter';
 import StreamLinks, { StreamIcons } from './StreamLinks';
@@ -41,8 +42,8 @@ function HeroPhoto() {
   // Art direction: the tall truck-door portrait on phones, the wide hat-tip
   // on everything larger. One <img>, so only the matching file downloads.
   const alt = 'Kentucky Dom in a black hat and burgundy tux jacket beside his truck';
-  const wide = getImageProps({ alt, src: '/kyd/press/bluegrass-uk-8.jpg', width: 1600, height: 1064, sizes: '100vw' });
-  const tall = getImageProps({ alt, src: '/kyd/press/bluegrass-uk-11.jpg', width: 1600, height: 2405, sizes: '100vw' });
+  const wide = getImageProps({ alt, src: '/kyd/press/bluegrass-uk-8.jpg', width: 1600, height: 1064, sizes: '100vw', quality: PHOTO_QUALITY });
+  const tall = getImageProps({ alt, src: '/kyd/press/bluegrass-uk-11.jpg', width: 1600, height: 2405, sizes: '100vw', quality: PHOTO_QUALITY });
   const { srcSet: _unused, ...img } = tall.props;
   void _unused;
   return (
