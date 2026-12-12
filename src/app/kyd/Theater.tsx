@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import Image from '@/app/kyd/Img';
 import { Icon } from './icons';
 
 /* One modal for the whole site: plays a YouTube video or shows a photo large.
@@ -62,8 +63,17 @@ export function TheaterProvider({ children }: { children: React.ReactNode }) {
               </div>
             ) : (
               <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="kyd-dialog-photo" src={item.src} alt={item.alt} width={item.w} height={item.h} />
+                {/* Sized by height on screen (82% of the viewport), so tell the
+                    browser the width that works out to; it then picks a file
+                    no bigger than the photo will be shown. */}
+                <Image
+                  className="kyd-dialog-photo"
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.w}
+                  height={item.h}
+                  sizes={`min(100vw, ${Math.round((82 * item.w) / item.h)}vh)`}
+                />
                 <p className="kyd-dialog-cap">{item.alt}</p>
               </>
             )}
